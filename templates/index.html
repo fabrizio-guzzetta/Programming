@@ -236,9 +236,8 @@
         </span>
         <form action="/admin/newsletter" method="POST">
           <div class="input-group mb-3">
-            <input type="text" class="form-control" placeholder="Scrivi la tua em@il" aria-label="Scrivi la tua em@il" aria-describedby="button-addon2">
-            <input type="text" class="form-control d-none" placeholder="Hidden input" aria-label="Hidden input">
-            <button class="btn btn-outline-secondary bg-info text-warning"  id="button-addon2">Iscriviti</button>
+            <input type="email" name="email" class="form-control" placeholder="Scrivi la tua em@il" aria-label="Scrivi la tua em@il" aria-describedby="button-addon2" required>
+            <button class="btn btn-outline-secondary bg-info text-warning" type="submit" id="button-addon2">Iscriviti</button>
           </div>
         </form>
       </div>

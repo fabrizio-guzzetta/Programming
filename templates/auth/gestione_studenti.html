@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Gestione Studenti - Admin{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-12">
+            <h1 class="mb-4 text-info"><i class="bi bi-people-fill"></i> Gestione Studenti</h1>
+
+            {% if studenti %}
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="table-info">
+                            <tr>
+                                <th scope="col">ID</th>
+                                <th scope="col">Nome</th>
+                                <th scope="col">Cognome</th>
+                                <th scope="col">Email</th>
+                                <th scope="col">Corsi Iscritti</th>
+                                <th scope="col">Data Registrazione</th>
+                                <th scope="col">Azioni</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for studente in studenti %}
+                            <tr>
+                                <td>{{ studente['id'] }}</td>
+                                <td>{{ studente['nome'] }}</td>
+                                <td>{{ studente['cognome'] }}</td>
+                                <td>{{ studente['email'] }}</td>
+                                <td>
+                                    <span class="badge bg-primary">{{ studente['num_corsi'] }} corsi</span>
+                                </td>
+                                <td>{{ studente['data_registrazione'].strftime('%d/%m/%Y') if studente['data_registrazione'] else 'N/A' }}</td>
+                                <td>
+                                    <button class="btn btn-sm btn-info text-white">
+                                        <i class="bi bi-eye"></i> Dettagli
+                                    </button>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="alert alert-info" role="alert">
+                    <i class="bi bi-info-circle"></i> Nessuno studente registrato.
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
