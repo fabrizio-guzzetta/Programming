@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Area Storage - {{ username }}{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1 class="text-info"><i class="bi bi-folder-fill"></i> Area Storage</h1>
+                <a href="/upload" class="btn btn-info text-white">
+                    <i class="bi bi-upload"></i> Carica File
+                </a>
+            </div>
+
+            {% if files %}
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="table-info">
+                            <tr>
+                                <th scope="col"><i class="bi bi-file-earmark"></i> Nome File</th>
+                                <th scope="col"><i class="bi bi-calendar"></i> Data Upload</th>
+                                <th scope="col"><i class="bi bi-gear"></i> Azioni</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for file in files %}
+                            <tr>
+                                <td>{{ file['filename'] }}</td>
+                                <td>{{ file['upload_date'].strftime('%d/%m/%Y %H:%M') if file['upload_date'] else 'N/A' }}</td>
+                                <td>
+                                    <a href="/download/{{ file['id'] }}" class="btn btn-sm btn-success">
+                                        <i class="bi bi-download"></i> Scarica
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="alert alert-info" role="alert">
+                    <i class="bi bi-info-circle"></i> Non hai ancora caricato nessun file.
+                    <a href="/upload" class="alert-link">Carica il tuo primo file</a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}I Miei Progressi - {{ username }}{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-12">
+            <h1 class="mb-4 text-info"><i class="bi bi-graph-up-arrow"></i> I Miei Progressi</h1>
+
+            {% if progressi %}
+                <div class="row row-cols-1 row-cols-md-2 g-4">
+                    {% for corso in progressi %}
+                    <div class="col">
+                        <div class="card shadow-sm">
+                            <div class="card-header bg-info text-white">
+                                <h5 class="card-title mb-0">{{ corso['corso'] }}</h5>
+                            </div>
+                            <div class="card-body">
+                                <p class="mb-2">
+                                    <strong>Categoria:</strong>
+                                    <span class="badge bg-secondary">{{ corso['categoria'] }}</span>
+                                </p>
+                                <p class="mb-2">
+                                    <strong>Numero Valutazioni:</strong> {{ corso['num_valutazioni'] or 0 }}
+                                </p>
+                                <p class="mb-3">
+                                    <strong>Media Voti:</strong>
+                                    {% if corso['media_voti'] %}
+                                        <span class="badge bg-success">{{ "%.2f"|format(corso['media_voti']) }}/100</span>
+                                    {% else %}
+                                        <span class="badge bg-secondary">Nessuna valutazione</span>
+                                    {% endif %}
+                                </p>
+                                <div class="progress" style="height: 25px;">
+                                    {% set progress = corso['media_voti'] if corso['media_voti'] else 0 %}
+                                    <div class="progress-bar {% if progress >= 60 %}bg-success{% elif progress >= 40 %}bg-warning{% else %}bg-danger{% endif %}"
+                                         role="progressbar"
+                                         style="width: {{ progress }}%;"
+                                         aria-valuenow="{{ progress }}"
+                                         aria-valuemin="0"
+                                         aria-valuemax="100">
+                                        {{ "%.0f"|format(progress) }}%
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-footer text-muted">
+                                Iscritto il: {{ corso['data_iscrizione'].strftime('%d/%m/%Y') if corso['data_iscrizione'] else 'N/A' }}
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="alert alert-info" role="alert">
+                    <i class="bi bi-info-circle"></i> Non hai ancora progressi da visualizzare.
+                    <a href="/corsi" class="alert-link">Iscriviti a un corso</a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

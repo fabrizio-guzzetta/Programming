@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block title %}Job Applications - {{ username }}{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1 class="text-info"><i class="bi bi-briefcase-fill"></i> Job Applications</h1>
+                <button class="btn btn-info text-white" data-bs-toggle="modal" data-bs-target="#nuovaApplicationModal">
+                    <i class="bi bi-plus-circle"></i> Nuova Application
+                </button>
+            </div>
+
+            {% if applications %}
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="table-info">
+                            <tr>
+                                <th scope="col">Azienda</th>
+                                <th scope="col">Posizione</th>
+                                <th scope="col">Stato</th>
+                                <th scope="col">Data Invio</th>
+                                <th scope="col">Note</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for app in applications %}
+                            <tr>
+                                <td>{{ app['azienda'] }}</td>
+                                <td>{{ app['posizione'] }}</td>
+                                <td>
+                                    {% if app['stato'] == 'INVIATA' %}
+                                        <span class="badge bg-primary">Inviata</span>
+                                    {% elif app['stato'] == 'IN_ATTESA' %}
+                                        <span class="badge bg-warning">In Attesa</span>
+                                    {% elif app['stato'] == 'COLLOQUIO' %}
+                                        <span class="badge bg-info">Colloquio</span>
+                                    {% elif app['stato'] == 'ACCETTATA' %}
+                                        <span class="badge bg-success">Accettata</span>
+                                    {% else %}
+                                        <span class="badge bg-danger">Rifiutata</span>
+                                    {% endif %}
+                                </td>
+                                <td>{{ app['data_invio'].strftime('%d/%m/%Y') if app['data_invio'] else 'N/A' }}</td>
+                                <td>{{ app['note'][:50] if app['note'] else '-' }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="alert alert-info" role="alert">
+                    <i class="bi bi-info-circle"></i> Non hai ancora registrato nessuna job application.
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- Modal Nuova Application -->
+<div class="modal fade" id="nuovaApplicationModal" tabindex="-1" aria-labelledby="nuovaApplicationModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-info text-white">
+                <h5 class="modal-title" id="nuovaApplicationModalLabel">
+                    <i class="bi bi-plus-circle"></i> Nuova Job Application
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form method="POST">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="azienda" class="form-label">Azienda</label>
+                        <input type="text" class="form-control" id="azienda" name="azienda" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="posizione" class="form-label">Posizione</label>
+                        <input type="text" class="form-control" id="posizione" name="posizione" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="stato" class="form-label">Stato</label>
+                        <select class="form-select" id="stato" name="stato">
+                            <option value="INVIATA" selected>Inviata</option>
+                            <option value="IN_ATTESA">In Attesa</option>
+                            <option value="COLLOQUIO">Colloquio</option>
+                            <option value="RIFIUTATA">Rifiutata</option>
+                            <option value="ACCETTATA">Accettata</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="note" class="form-label">Note</label>
+                        <textarea class="form-control" id="note" name="note" rows="3"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Chiudi</button>
+                    <button type="submit" class="btn btn-info text-white">
+                        <i class="bi bi-save"></i> Salva
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
